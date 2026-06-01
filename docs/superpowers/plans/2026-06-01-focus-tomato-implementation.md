@@ -1797,7 +1797,7 @@ git commit -m "feat: add completion dialog and alert sounds"
 
 Replace `README.md` with:
 
-```md
+````md
 # Focus Tomato
 
 Focus Tomato is a small Pomodoro web application built as a complete frontend engineering exercise. It covers requirements clarification, design spec writing, implementation planning, React development, unit testing, GitHub workflow, Vercel deployment, and final verification.
@@ -1878,7 +1878,7 @@ Production URL: Not deployed yet.
 - Completion dialog appears when auto-start is disabled.
 - Completion dialog does not appear when auto-start is enabled.
 - Layout is usable on Mac, iPad, and iPhone widths.
-```
+````
 
 - [ ] **Step 2: Run full local verification**
 
