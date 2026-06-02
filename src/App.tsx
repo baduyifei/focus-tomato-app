@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AppShell } from './components/AppShell';
+import { CompletionDialog } from './components/CompletionDialog';
 import { SettingsForm } from './components/SettingsForm';
 import { StatCard } from './components/StatCard';
 import { TimerControls } from './components/TimerControls';
@@ -71,6 +72,12 @@ export default function App() {
           />
         </section>
       ) : null}
+
+      <CompletionDialog
+        open={pomodoro.completionDialogOpen}
+        completedPhase={pomodoro.completedPhaseForDialog}
+        onConfirm={pomodoro.dismissCompletionDialog}
+      />
     </AppShell>
   );
 }

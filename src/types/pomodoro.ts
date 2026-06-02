@@ -49,3 +49,9 @@ export const soundOptions: Array<{ key: SoundKey; label: string }> = [
   { key: 'digitalChime', label: 'Digital Chime' },
   { key: 'woodBlock', label: 'Wood Block' },
 ];
+
+declare global {
+  interface Window {
+    webkitAudioContext: typeof AudioContext;
+  }
+}

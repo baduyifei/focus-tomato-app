@@ -5,11 +5,13 @@ import {
   getResetTimer,
   resolveCompletedPhase,
 } from '../lib/pomodoro';
+import { playAlertSound } from '../lib/sound';
 import { validateSettings } from '../lib/settingsValidation';
 import { loadAppState, saveAppState } from '../lib/storage';
 import type {
   PersistedAppState,
   PomodoroSettings,
+  TimerPhase,
   TimerSnapshot,
   TodayStats,
 } from '../types/pomodoro';
@@ -20,6 +22,8 @@ export function usePomodoroTimer() {
     loadAppState(todayKey),
   );
   const [completionDialogOpen, setCompletionDialogOpen] = useState(false);
+  const [completedPhaseForDialog, setCompletedPhaseForDialog] =
+    useState<TimerPhase>('focus');
 
   const settingsErrors = useMemo(
     () => validateSettings(state.settings),
@@ -33,13 +37,20 @@ export function usePomodoroTimer() {
   }, [persistableState]);
 
   const completeCurrentPhase = useCallback(() => {
+    const completedPhase = state.timer.phase;
     const completed = resolveCompletedPhase({
-      phase: state.timer.phase,
+      phase: completedPhase,
       completedFocusSessionsInCycle:
         state.timer.completedFocusSessionsInCycle,
       stats: state.stats,
       settings: state.settings,
     });
+
+    setCompletedPhaseForDialog(completedPhase);
+
+    if (state.settings.soundEnabled) {
+      playAlertSound(state.settings.selectedSound);
+    }
 
     const timer: TimerSnapshot = {
       phase: completed.nextPhase,
@@ -169,6 +180,7 @@ export function usePomodoroTimer() {
     stats: state.stats as TodayStats,
     settingsErrors,
     completionDialogOpen,
+    completedPhaseForDialog,
     start,
     pause,
     resetCurrentPhase,
