@@ -2,6 +2,7 @@ node_modules/
 dist/
 coverage/
 .DS_Store
+.playwright-cli/
 *.tsbuildinfo
 tailwind.config.d.ts
 tailwind.config.js
